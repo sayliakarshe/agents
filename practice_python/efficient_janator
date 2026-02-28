@@ -1,0 +1,31 @@
+
+def efficient_janitor(weights, capacity=3):
+    # input 5 bags with weight [1.01,1.99,2,1.5,1.01]
+    # output 3
+    # first trip : 3 pounds (1.01 + 1.99)
+    # second trip : 3.5 pounds (2 + 1.5)
+    # third trip : 1.01 pounds (1.01)
+    # Strategy: sort, then greedily pair lightest + heaviest if they fit within capacity
+    weights.sort()
+    left, right = 0, len(weights) - 1
+    trips = 0
+
+    while left <= right:
+        if weights[left] + weights[right] <= capacity:
+            left += 1  # lightest paired with heaviest
+        right -= 1
+        trips += 1
+
+    return trips
+
+
+if __name__ == "__main__":
+    weight_count = int(input("Enter the number of weights: "))
+    weights = []
+    for i in range(weight_count):
+        weight = float(input(f"Enter weight {i + 1}: "))
+        weights.append(weight)
+    result = efficient_janitor(weights)
+    print(f"The total weight is: {result}")
+    
+   
